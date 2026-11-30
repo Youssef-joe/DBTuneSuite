@@ -1128,4 +1128,18 @@ modify the database system service settings in connectionpooling.sh
 bash connectionpooling.sh <database_name>
 ```
 
+#### postgresql with external poolers (pgagroal, PgBouncer)
+
+Adds poolers that run as their own process between clients and PostgreSQL. The same insert workload, thread counts and pool sizes are compared against no pool and the client-side pool, using the suite-style Python client and `pgbench`.
+Pooler settings users are expected to change are marked `[KNOB]` in `postgres_external/pgagroal/pgagroal.conf` and `postgres_external/pgbouncer/pgbouncer.ini`. See `postgres_external/README.md` for what each setting does, the setup, and the results.
+
+**How to use:**
+
+modify the connection settings at the top of run_postgres_external.sh
+
+```shell
+bash run_postgres_external.sh <database_name>
+python analyze.py results/<database_name>_external_pooling.csv
+```
+
 ---
