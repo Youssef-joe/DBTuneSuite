@@ -11,7 +11,7 @@ To measure how an external connection pooler changes response time and **how man
 
 ## 2. Experiment Setup
 
-- **Data:** the suite's `employees` table, 10^5 rows (`data_generation/employees/`), no indexes.
+- **Data:** the suite's `employees` table, 10^5 rows (`data_generation/employees/`), no indexes. A 10^7-row table with the same layout is created by `init_db_10_7.sql` (database `employees7`).
 - **Workload (same as Section 20):** each client opens a connection (or borrows one), runs one 5-row `INSERT INTO employees ...`, commits and disconnects. Inserted rows are deleted after each run. A point-`SELECT` workload is also provided (`WORKLOADS=select`).
 - **Parameters (same as Section 20):** threads/clients = 10, 100, 500; `max_connections` = pool size = 25, 50, 100 (PostgreSQL is restarted for each value). 11 runs per setting, the first is dropped.
 - **Modes:**
@@ -86,6 +86,11 @@ POOL_SIZES=25 THREADS_SET="100 500" MODES="simple pgbouncer" \
 PGAGROAL_DEV_DIR=$HOME/pgagroal-master MODES=pgagroal_dev \
   bash run_postgres_external.sh employees                     # add a pgagroal development build
 python analyze.py results/employees_external_pooling.csv      # tables + figures
+
+# 10^7 rows: create database employees7, load it, then run with BASE_ROWS
+createdb -p 5440 employees7 && psql -p 5440 -d employees7 -f init_db_10_7.sql
+BASE_ROWS=10000000 PGAGROAL_DEV_DIR=$HOME/pgagroal-master \
+  bash run_postgres_external.sh employees7
 ```
 
 Results are appended to `results/<db>_external_pooling.csv`. The first five columns are the suite's own format (`execution_time, response_time, mode, pool_or_max_conn, threads`), followed by `workload, client, run, successes, retries, gave_up, lat_mean, lat_p50, lat_p95, lat_max, status`.
@@ -126,6 +131,6 @@ Mean response time in seconds at 100 and 500 clients (speedup over no pool in br
 
 **Limitations:**
 - The numbers come from one VM with client and server on the same host.
-- Only the 10^5-row dataset and the insert workload have been run so far.
+- Two table sizes (10^5 and 10^7 rows) and only the insert workload have been run. The 10^7 results (2026-12-04, same VM, 891 runs, none timed out) are in `results/10_7/results.md`; the conclusions are the same as with 10^5 rows (PgBouncer up to 52× faster than no pool at 500 clients, pool 25).
 - The "Connection bursts" table is from separate 3-run checks, not from the main grid.
 - The pgagroal development build is one commit of an unreleased version.

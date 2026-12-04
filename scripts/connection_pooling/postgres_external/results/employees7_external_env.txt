@@ -1,0 +1,18 @@
+date: 2026-12-04T18:38:54+02:00
+host: Linux 6.8.0-106-generic x86_64, 8 cpus, 11 GiB
+PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+pgagroal: pgagroal 2.1.0
+pgagroal_dev: pgagroal 2.2.0 (/home/mac.guest/pgagroal-master)
+pgbouncer: PgBouncer 1.26.1
+python: 3.12.3 sqlalchemy 2.1.9
+POOL_SIZES=25 50 100 THREADS_SET=10 100 500 MODES=simple pool pgbouncer pgagroal pgagroal_dev WORKLOADS=insert CLIENTS=python pgbench RUNS=11 PGBENCH_JOBS=clients
+
+date: 2026-12-04T18:44:24+02:00
+host: Linux 6.8.0-106-generic x86_64, 8 cpus, 11 GiB
+PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+pgagroal: pgagroal 2.1.0
+pgagroal_dev: pgagroal 2.2.0 (/home/mac.guest/pgagroal-master)
+pgbouncer: PgBouncer 1.26.1
+python: 3.12.3 sqlalchemy 2.1.9
+POOL_SIZES=25 50 100 THREADS_SET=10 100 500 MODES=simple pool pgbouncer pgagroal pgagroal_dev WORKLOADS=insert CLIENTS=python pgbench RUNS=11 PGBENCH_JOBS=clients
+

@@ -37,7 +37,7 @@ DB_HOST="localhost"
 PG_PORT="5440"           # PostgreSQL. pgagroal 2.1.0 needs a port <= 9999 (see pgagroal.conf)
 PG_BIN="${PG_BIN:-/usr/lib/postgresql/16/bin}"   # dir with pg_ctl and pgbench
 PYTHON="${PYTHON:-python3}"
-BASE_ROWS=100000         # rows loaded into employees; rows above this are deleted after each run
+BASE_ROWS=${BASE_ROWS:-100000}   # rows loaded into employees (100000 or 10000000); rows above this are deleted after each run
 
 # ==== Experiment settings ====
 POOL_SIZES=(${POOL_SIZES:-25 50 100})          # pool size = max_connections
